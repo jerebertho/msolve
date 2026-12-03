@@ -2,8 +2,8 @@
 
 file=bug-68
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-source test/diff/diff_source-noarg.sh
+source $srcdir/test/diff/diff_source-noarg.sh
 
 normal_exit

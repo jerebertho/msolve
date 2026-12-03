@@ -6,11 +6,11 @@
 
 file=zero-generator-last-p31
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 code=1
 for opt in "-S -g 2" "-C" "-n 1"; do
-    $(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.res \
+    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.res \
           --random-seed $seed $opt -t 1 > /dev/null 2> test/diff/$file.err
     if [ $? -eq 0 ]; then
         rm -f test/diff/$file.res test/diff/$file.err

@@ -8,16 +8,16 @@ file=cyclic5-16
 
 SEED=1790795968
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-$(pwd)/msolve -f input_files/$file.ms -o test/diff/hankel-degenerate-16.res \
+$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/hankel-degenerate-16.res \
       --random-seed $seed \
       -P 2 -d 4 -L 0 -l 44 -t 1
 if [ $? -gt 0 ]; then
     print_exit 1
 fi
 
-diff test/diff/hankel-degenerate-16.res output_files/$file.P2.d4.res
+diff test/diff/hankel-degenerate-16.res $srcdir/output_files/$file.P2.d4.res
 if [ $? -gt 0 ]; then
     print_exit 2
 fi

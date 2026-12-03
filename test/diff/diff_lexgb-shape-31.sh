@@ -2,8 +2,8 @@
 
 file=lexgb-shape-31
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-source test/diff/diff_source-gb-lex-red.sh
+source $srcdir/test/diff/diff_source-gb-lex-red.sh
 
 normal_exit

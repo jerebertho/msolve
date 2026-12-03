@@ -2,7 +2,7 @@
 
 file=kat8-qq-trapped-L
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 # kat8-qq-truncate with the product of the first 14 primes drawn with
 # --random-seed 7 added to a constant term: modulo these primes the input
@@ -12,13 +12,13 @@ source test/diff/diff_source.sh
 # up, and the lifting terminates (it did not before). The seed is fixed
 # since the trap depends on the primes; the output does not depend on
 # them.
-$(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.res \
+$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.res \
       -P 2 -L 1 --random-seed 7 -t 2
 if [ $? -gt 0 ]; then
     print_exit 1
 fi
 
-diff test/diff/$file.res output_files/$file.res
+diff test/diff/$file.res $srcdir/output_files/$file.res
 if [ $? -gt 0 ]; then
     print_exit 2
 fi

@@ -8,7 +8,7 @@
 
 file=zero-coefficients-syntax-p7
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 code=1
 for term in "7*w" "21*y^-2" "14*x*x" "7*2*y"; do

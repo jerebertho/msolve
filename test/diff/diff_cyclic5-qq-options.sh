@@ -10,19 +10,19 @@
 
 file=cyclic5-qq
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 run_options() {
     local ex=$1 ref=$2
     shift 2
-    $(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.opt$ex.res \
+    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.opt$ex.res \
           --random-seed $seed \
           -P 2 -d 4 -L 0 -l 2 "$@"
     if [ $? -gt 0 ]; then
         print_exit $ex
     fi
 
-    diff test/diff/$file.opt$ex.res output_files/$ref
+    diff test/diff/$file.opt$ex.res $srcdir/output_files/$ref
     if [ $? -gt 0 ]; then
         print_exit $((ex + 1))
     fi

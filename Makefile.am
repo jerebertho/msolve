@@ -146,7 +146,32 @@ checkdiff       = \
 			  test/diff/diff_univariate-sgn.sh \
 			  test/diff/diff_univariate-wilkinson-both-signs.sh
 
-# dist_check_DATA         = test/input_files
+# helpers sourced by the scripts of checkdiff
+diff_sources             = test/diff/diff_source-gb-elim-drl.sh \
+			  test/diff/diff_source-gb-elim-red.sh \
+			  test/diff/diff_source-gb-lex-lm.sh \
+			  test/diff/diff_source-gb-lex-red-qq.sh \
+			  test/diff/diff_source-gb-lex-red.sh \
+			  test/diff/diff_source-gb-lm.sh \
+			  test/diff/diff_source-gb-red.sh \
+			  test/diff/diff_source-gb-sig.sh \
+			  test/diff/diff_source-noarg.sh \
+			  test/diff/diff_source-param-fullnf-qq.sh \
+			  test/diff/diff_source-param-fullnf.sh \
+			  test/diff/diff_source-param-nonf-qq.sh \
+			  test/diff/diff_source-param-nonf.sh \
+			  test/diff/diff_source-real-param-nonf.sh \
+			  test/diff/diff_source-real.sh \
+			  test/diff/diff_source.sh
+
+# test data are read from $(srcdir), whole directories are distributed
+EXTRA_DIST              = input_files output_files \
+			  $(checkdiff) $(diff_sources)
+
+# drop editor backups from the distributed test data
+dist-hook:
+	find $(distdir)/input_files $(distdir)/output_files \
+	     -name '*~' -exec rm -f {} +
 neogb_io_SOURCES 	= test/neogb/io/validate_input_data.c
 neogb_f4_52_bit_SOURCES = test/neogb/f4/f4_52_bit.c
 neogb_shoup_64_SOURCES = test/neogb/f4/shoup_64.c

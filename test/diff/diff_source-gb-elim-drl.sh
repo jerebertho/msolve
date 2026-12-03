@@ -9,14 +9,14 @@ run_elim_drl() {
     local code=$1
     local elim=$2
     shift 2
-    $(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.$code.res \
+    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.$code.res \
         --random-seed $seed \
         -e $elim -g 2 "$@"
     if [ $? -gt 0 ]; then
         print_exit $code
     fi
 
-    diff test/diff/$file.$code.res output_files/$file.g2.e$elim.res
+    diff test/diff/$file.$code.res $srcdir/output_files/$file.g2.e$elim.res
     if [ $? -gt 0 ]; then
         print_exit $((code+1))
     fi

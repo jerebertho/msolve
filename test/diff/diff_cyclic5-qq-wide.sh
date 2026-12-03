@@ -17,9 +17,9 @@
 
 file=cyclic5-qq
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-$(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.wide.res \
+$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.wide.res \
       --random-seed $seed \
       --signature-f4 2 --gb-lifting 1 \
       -g 2 -v 2 -t 1 > test/diff/$file.wide.log 2>&1
@@ -28,7 +28,7 @@ if [ $? -gt 0 ]; then
     print_exit 1
 fi
 
-diff test/diff/$file.wide.res output_files/$file.g2.res
+diff test/diff/$file.wide.res $srcdir/output_files/$file.g2.res
 if [ $? -gt 0 ]; then
     rm -f test/diff/$file.wide.res test/diff/$file.wide.log
     print_exit 2

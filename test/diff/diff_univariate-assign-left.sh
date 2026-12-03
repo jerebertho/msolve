@@ -6,8 +6,8 @@
 
 file=univariate-assign-left
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-source test/diff/diff_source-real.sh
+source $srcdir/test/diff/diff_source-real.sh
 
 normal_exit

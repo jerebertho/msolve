@@ -5,10 +5,10 @@
 
 file=random6-gf256-int
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-source test/diff/diff_source-gb-red.sh
+source $srcdir/test/diff/diff_source-gb-red.sh
 
-source test/diff/diff_source-gb-sig.sh
+source $srcdir/test/diff/diff_source-gb-sig.sh
 
 normal_exit
