@@ -166,7 +166,7 @@ diff_sources             = test/diff/diff_source-gb-elim-drl.sh \
 
 # test data are read from $(srcdir), whole directories are distributed
 EXTRA_DIST              = input_files output_files \
-			  $(checkdiff) $(diff_sources)
+			  $(checkdiff) $(diff_sources) test/check_test_files.sh
 
 # drop editor backups from the distributed test data
 dist-hook:
@@ -184,7 +184,7 @@ fglm_build_matrixn_nonradical_radicalshape_31_SOURCES = test/fglm/build_matrixn_
 line_endings_support_SOURCES = test/msolve/line_endings_support.c
 hensel_lifting_SOURCES = test/msolve/hensel_lifting.c
 
-TESTS = $(check_PROGRAMS) $(checkdiff)
+TESTS = $(check_PROGRAMS) $(checkdiff) test/check_test_files.sh
 
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = msolve.pc
