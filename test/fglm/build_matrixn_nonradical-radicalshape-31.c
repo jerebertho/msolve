@@ -24,7 +24,12 @@ int main(void)
     int32_t refine                = 0; /* not used at the moment */
     int32_t isolate               = 0; /* not used at the moment */
     files_gb *files = malloc(sizeof(files_gb));
-    files->in_file  = "input_files/nonradical-radicalshape-31.ms";
+    /* data files are read from $srcdir (set by make check) */
+    const char *srcdir = getenv("srcdir");
+    char in_file[4096];
+    snprintf(in_file, sizeof(in_file), "%s/input_files/nonradical-radicalshape-31.ms",
+             srcdir != NULL ? srcdir : ".");
+    files->in_file  = in_file;
     files->out_file  = NULL;
     FILE *fh  = fopen(files->in_file, "r");
 

@@ -1,3 +1,6 @@
+# data files are read from $srcdir (exported by the automake test harness)
+srcdir=${srcdir:-.}
+
 seed=${SEED:-$(date +%s)}
 
 setup_output() {

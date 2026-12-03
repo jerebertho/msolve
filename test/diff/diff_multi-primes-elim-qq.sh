@@ -10,13 +10,13 @@
 
 file=elim-drl-qq
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 code=1
 for opts in "-e 1" "-e 1 --elim-drl 1" "-e 4" "-e 4 --elim-drl 0"; do
     elim=${opts#-e }
     elim=${elim%% *}
-    NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f input_files/$file.ms \
+    NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
           -o test/diff/$file.mp.$code.res \
           --random-seed $seed \
           $opts -g 2 -t 1
@@ -24,7 +24,7 @@ for opts in "-e 1" "-e 1 --elim-drl 1" "-e 4" "-e 4 --elim-drl 0"; do
         rm -f test/diff/$file.mp.$code.res
         print_exit $code
     fi
-    diff test/diff/$file.mp.$code.res output_files/$file.g2.e$elim.res
+    diff test/diff/$file.mp.$code.res $srcdir/output_files/$file.g2.e$elim.res
     if [ $? -gt 0 ]; then
         rm -f test/diff/$file.mp.$code.res
         print_exit $((code+1))
@@ -37,7 +37,7 @@ file=elim-full-qq
 for opts in "-e 1 --elim-drl 0" "-e 1 --elim-drl 1" "-e 2 --elim-drl 0" "-e 2 --elim-drl 1"; do
     elim=${opts#-e }
     elim=${elim%% *}
-    NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f input_files/$file.ms \
+    NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
           -o test/diff/$file.mp.$code.res \
           --random-seed $seed \
           $opts --elim-full-basis -g 2 -t 1
@@ -45,7 +45,7 @@ for opts in "-e 1 --elim-drl 0" "-e 1 --elim-drl 1" "-e 2 --elim-drl 0" "-e 2 --
         rm -f test/diff/$file.mp.$code.res
         print_exit $code
     fi
-    diff test/diff/$file.mp.$code.res output_files/$file.g2.e$elim.res
+    diff test/diff/$file.mp.$code.res $srcdir/output_files/$file.g2.e$elim.res
     if [ $? -gt 0 ]; then
         rm -f test/diff/$file.mp.$code.res
         print_exit $((code+1))

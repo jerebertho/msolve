@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 # the output file should use the same line endings as the input file:
 # for each pair of inputs differing only by their line endings, the output
 # for the dos input must be the output for the unix input with "\r\n"
 
-prefix=input_files/line_endings
+prefix=$srcdir/input_files/line_endings
 
 check_line_endings() {
     local dos=$1

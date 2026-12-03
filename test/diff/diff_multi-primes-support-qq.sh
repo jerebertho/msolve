@@ -13,7 +13,7 @@
 # libraries the walk of the primes differs and the test runs as an
 # ordinary one.
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 code=1
 for gbl in 1 2; do
@@ -26,7 +26,7 @@ for gbl in 1 2; do
     fi
     for sig in 0 -1; do
         for t in 1 2; do
-            NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f input_files/$file.ms \
+            NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
                   -o test/diff/$file.res \
                   --random-seed 1 \
                   --signature-f4 $sig \
@@ -35,7 +35,7 @@ for gbl in 1 2; do
                 rm -f test/diff/$file.res
                 print_exit $code
             fi
-            diff test/diff/$file.res output_files/$file.res
+            diff test/diff/$file.res $srcdir/output_files/$file.res
             if [ $? -gt 0 ]; then
                 rm -f test/diff/$file.res
                 print_exit $((code + 1))

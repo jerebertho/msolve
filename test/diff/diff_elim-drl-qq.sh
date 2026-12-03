@@ -2,8 +2,8 @@
 
 file=elim-drl-qq
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-source test/diff/diff_source-gb-elim-drl.sh
+source $srcdir/test/diff/diff_source-gb-elim-drl.sh
 
 normal_exit

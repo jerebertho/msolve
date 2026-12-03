@@ -7,18 +7,18 @@
 
 file=cyclic5-qq
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 run_la1() {
     local ex=$1 ref=$2
     shift 2
-    $(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.la1-$ex.res \
+    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.la1-$ex.res \
           --random-seed $seed -l 1 "$@"
     if [ $? -gt 0 ]; then
         print_exit $ex
     fi
 
-    diff test/diff/$file.la1-$ex.res output_files/$ref
+    diff test/diff/$file.la1-$ex.res $srcdir/output_files/$ref
     if [ $? -gt 0 ]; then
         print_exit $((ex + 1))
     fi

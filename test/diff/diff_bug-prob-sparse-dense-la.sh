@@ -9,13 +9,13 @@
 
 file=nonradical-radicalshape-31
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-sed 5d output_files/$file.res > test/diff/$file.prob-la.ref
+sed 5d $srcdir/output_files/$file.res > test/diff/$file.prob-la.ref
 
 for i in $(seq 0 39); do
     for t in 1 2; do
-        $(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.prob-la.res \
+        $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.prob-la.res \
             --random-seed $((seed + i)) -P 1 -l 42 -t $t
         if [ $? -gt 0 ]; then
             print_exit 1

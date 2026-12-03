@@ -9,19 +9,19 @@
 
 file=cyclic7-qq-truncate
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 run_prime_bits() {
     local ex=$1
     shift
-    $(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.pb$ex.res \
+    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.pb$ex.res \
           --random-seed $seed \
           -g 2 -N 100 "$@"
     if [ $? -gt 0 ]; then
         print_exit $ex
     fi
 
-    diff test/diff/$file.pb$ex.res output_files/$file.res
+    diff test/diff/$file.pb$ex.res $srcdir/output_files/$file.res
     if [ $? -gt 0 ]; then
         print_exit $((ex + 1))
     fi

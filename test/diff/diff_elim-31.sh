@@ -2,8 +2,8 @@
 
 file=elim-31
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-source test/diff/diff_source-gb-elim-red.sh
+source $srcdir/test/diff/diff_source-gb-elim-red.sh
 
 normal_exit

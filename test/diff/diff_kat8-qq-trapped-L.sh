@@ -2,7 +2,7 @@
 
 file=kat8-qq-trapped-L
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 # kat8-qq-truncate with the constant term -1 of its linear equation
 # replaced by 3 + P, P the product of the first 14 primes drawn with
@@ -19,13 +19,13 @@ source test/diff/diff_source.sh
 code=1
 for L in 0 1; do
     for t in 1 2; do
-        $(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.$code.res \
+        $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.$code.res \
               -P 2 -L $L --random-seed 7 -t $t
         if [ $? -gt 0 ]; then
             print_exit $code
         fi
 
-        diff test/diff/$file.$code.res output_files/$file.P2.res
+        diff test/diff/$file.$code.res $srcdir/output_files/$file.P2.res
         if [ $? -gt 0 ]; then
             print_exit $((code + 1))
         fi

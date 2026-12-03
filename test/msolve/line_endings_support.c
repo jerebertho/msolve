@@ -23,7 +23,7 @@
 
 #define TEST_IOFILES_NUMBER_FILES 4
 
-#define TEST_IOFILES_PREFIX "./input_files/line_endings/"
+#define TEST_IOFILES_PREFIX "/input_files/line_endings/"
 
 /** compare two data_gens_ff_t which have been filled with int32_t or mpz_t coefficients
  * returns 0 if equal, returns nonzero otherwise
@@ -92,12 +92,19 @@ int main(void)
         "in4_unix.ms",
     };
 
+    /* data files are read from $srcdir (set by make check) */
+    const char *srcdir = getenv("srcdir");
+    if (srcdir == NULL)
+        srcdir = ".";
+
     for (long k = 0; k < TEST_IOFILES_NUMBER_FILES; k++)
     {
-        char fn1[200] = TEST_IOFILES_PREFIX;
-        strcat(fn1, fn_dos[k]);
-        char fn2[200] = TEST_IOFILES_PREFIX;
-        strcat(fn2, fn_unix[k]);
+        char fn1[4096];
+        snprintf(fn1, sizeof(fn1), "%s" TEST_IOFILES_PREFIX "%s",
+                 srcdir, fn_dos[k]);
+        char fn2[4096];
+        snprintf(fn2, sizeof(fn2), "%s" TEST_IOFILES_PREFIX "%s",
+                 srcdir, fn_unix[k]);
 
         int32_t nr_vars1, nr_vars2, nr_gens1, nr_gens2;
         int64_t field_char1, field_char2;

@@ -6,12 +6,12 @@
 # wherever possible, by both liftings (--gb-lifting 1 and 2), the Groebner
 # bases over Q must be the same.
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
 for gbl in 1 2; do
 for sig in -1 2; do
     for file in kat7-qq cyclic5-qq henrion5-qq bug-2nd-prime-bad; do
-        NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f input_files/$file.ms \
+        NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
               -o test/diff/$file.mp.res \
               --random-seed $seed \
               --signature-f4 $sig \
@@ -21,7 +21,7 @@ for sig in -1 2; do
             rm -f test/diff/$file.mp.res
             print_exit 1
         fi
-        diff test/diff/$file.mp.res output_files/$file.g2.res
+        diff test/diff/$file.mp.res $srcdir/output_files/$file.g2.res
         if [ $? -gt 0 ]; then
             rm -f test/diff/$file.mp.res
             print_exit 2

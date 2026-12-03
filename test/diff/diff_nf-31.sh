@@ -2,15 +2,15 @@
 
 file=nf-31
 
-source test/diff/diff_source.sh
+source ${srcdir:-.}/test/diff/diff_source.sh
 
-$(pwd)/msolve -f input_files/$file.ms -o test/diff/$file.1.res \
+$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.1.res \
       -n 2
 if [ $? -gt 0 ]; then
     print_exit 1
 fi
 
-diff test/diff/$file.1.res output_files/$file.res
+diff test/diff/$file.1.res $srcdir/output_files/$file.res
 if [ $? -gt 0 ]; then
     print_exit 2
 fi
