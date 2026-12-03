@@ -128,9 +128,10 @@ run_diff_fail() {
     run_and_diff 1 "$@"
 }
 
-# print the message $1 and the command $2... on stderr
+# print the message $1 and the command $2... on stderr, after the seed
+# or the messages of msolve
 print_cmd() {
-    printf '\n%s, command:\n ' "$1" >&2
+    printf '%s, command:\n ' "$1" >&2
     shift
     # variables of the environment read by neogb (NEOGB_MULTI_FORCE, ...)
     local v
@@ -159,9 +160,12 @@ run_and_diff() {
         print_exit $code
     fi
 
-    diff $out $srcdir/output_files/$ref
+    # the differences are printed after the command
+    local differences
+    differences=$(diff $out $srcdir/output_files/$ref 2>&1)
     if [ $? -gt 0 ]; then
         print_cmd "output differs from output_files/$ref" "${cmd[@]}"
+        printf '%s\n' "$differences"
         print_exit $((code + 1))
     fi
 
