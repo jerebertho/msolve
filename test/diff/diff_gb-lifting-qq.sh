@@ -6,21 +6,13 @@
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-for file in kat7-qq cyclic5-qq henrion5-qq bug-2nd-prime-bad; do
-    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.gbl.res \
-          --random-seed $seed \
-          --gb-lifting 0 \
-          -g 2 -t 1
-    if [ $? -gt 0 ]; then
-        rm -f test/diff/$file.gbl.res
-        print_exit 1
-    fi
-    diff test/diff/$file.gbl.res $srcdir/output_files/$file.g2.res
-    if [ $? -gt 0 ]; then
-        rm -f test/diff/$file.gbl.res
-        print_exit 2
-    fi
-    rm test/diff/$file.gbl.res
-done
+file=kat7-qq
+run_diff 1 $seed $file.g2.res --gb-lifting 0 -g 2 -t 1
+file=cyclic5-qq
+run_diff 3 $seed $file.g2.res --gb-lifting 0 -g 2 -t 1
+file=henrion5-qq
+run_diff 5 $seed $file.g2.res --gb-lifting 0 -g 2 -t 1
+file=bug-2nd-prime-bad
+run_diff 7 $seed $file.g2.res --gb-lifting 0 -g 2 -t 1
 
 normal_exit

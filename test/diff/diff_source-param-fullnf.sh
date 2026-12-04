@@ -1,55 +1,9 @@
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.1.res \
-      --random-seed $seed \
-      -P 2 -d 4 -L 0 -l 2 -t 1
-if [ $? -gt 0 ]; then
-    print_exit 1
-fi
-
-diff test/diff/$file.1.res $srcdir/output_files/$file.P2.d4.res
-if [ $? -gt 0 ]; then
-    print_exit 2
-fi
-
-rm test/diff/$file.1.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.21.res \
-      --random-seed $seed \
-      -P 2 -d 4 -L 0 -l 2 -t 2
-if [ $? -gt 0 ]; then
-    print_exit 21
-fi
-
-diff test/diff/$file.21.res $srcdir/output_files/$file.P2.d4.res
-if [ $? -gt 0 ]; then
-    print_exit 22
-fi
-
-rm test/diff/$file.21.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.41.res \
-      --random-seed $seed \
-      -P 2 -d 4 -L 0 -l 44 -t 1
-if [ $? -gt 0 ]; then
-    print_exit 41
-fi
-
-diff test/diff/$file.41.res $srcdir/output_files/$file.P2.d4.res
-if [ $? -gt 0 ]; then
-    print_exit 42
-fi
-
-rm test/diff/$file.41.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.61.res \
-      --random-seed $seed \
-      -P 2 -d 4 -L 0 -l 44 -t 2
-if [ $? -gt 0 ]; then
-    print_exit 61
-fi
-
-diff test/diff/$file.61.res $srcdir/output_files/$file.P2.d4.res
-if [ $? -gt 0 ]; then
-    print_exit 62
-fi
-
-rm test/diff/$file.61.res
+# rational parametrization (-P 2 -d 4), -L 0, with -l 2/44 and -t 1/2
+# exit codes: N to N+7
+check_param_fullnf() {
+    local n=$1
+    run_diff $n $seed $file.P2.d4.res -P 2 -d 4 -L 0 -l 2 -t 1
+    run_diff $((n + 2)) $seed $file.P2.d4.res -P 2 -d 4 -L 0 -l 2 -t 2
+    run_diff $((n + 4)) $seed $file.P2.d4.res -P 2 -d 4 -L 0 -l 44 -t 1
+    run_diff $((n + 6)) $seed $file.P2.d4.res -P 2 -d 4 -L 0 -l 44 -t 2
+}

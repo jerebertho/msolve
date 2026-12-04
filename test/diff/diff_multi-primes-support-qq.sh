@@ -15,35 +15,15 @@
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-code=1
-for gbl in 1 2; do
-    if [ $gbl -eq 1 ]; then
-        file=multi-primes-support-qq
-        opts="--gb-lifting 1"
-    else
-        file=multi-primes-support2-qq
-        opts="--gb-lifting 2 --gb-prime-bits 31"
-    fi
-    for sig in 0 -1; do
-        for t in 1 2; do
-            NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
-                  -o test/diff/$file.res \
-                  --random-seed 1 \
-                  --signature-f4 $sig \
-                  $opts -g 2 -t $t
-            if [ $? -gt 0 ]; then
-                rm -f test/diff/$file.res
-                print_exit $code
-            fi
-            diff test/diff/$file.res $srcdir/output_files/$file.res
-            if [ $? -gt 0 ]; then
-                rm -f test/diff/$file.res
-                print_exit $((code + 1))
-            fi
-            rm test/diff/$file.res
-            code=$((code + 2))
-        done
-    done
-done
+file=multi-primes-support-qq
+NEOGB_MULTI_FORCE=1 run_diff 1 1 $file.res --signature-f4 0 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 3 1 $file.res --signature-f4 0 --gb-lifting 1 -g 2 -t 2
+NEOGB_MULTI_FORCE=1 run_diff 5 1 $file.res --signature-f4 -1 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 7 1 $file.res --signature-f4 -1 --gb-lifting 1 -g 2 -t 2
+file=multi-primes-support2-qq
+NEOGB_MULTI_FORCE=1 run_diff 9 1 $file.res --signature-f4 0 --gb-lifting 2 --gb-prime-bits 31 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 11 1 $file.res --signature-f4 0 --gb-lifting 2 --gb-prime-bits 31 -g 2 -t 2
+NEOGB_MULTI_FORCE=1 run_diff 13 1 $file.res --signature-f4 -1 --gb-lifting 2 --gb-prime-bits 31 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 15 1 $file.res --signature-f4 -1 --gb-lifting 2 --gb-prime-bits 31 -g 2 -t 2
 
 normal_exit

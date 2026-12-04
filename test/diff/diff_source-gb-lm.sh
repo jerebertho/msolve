@@ -1,55 +1,9 @@
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.3.res \
-      --random-seed $seed \
-      -g 1 -l 2 -t 1
-if [ $? -gt 0 ]; then
-    print_exit 3
-fi
-
-diff test/diff/$file.3.res $srcdir/output_files/$file.g1.res
-if [ $? -gt 0 ]; then
-    print_exit 4
-fi
-
-rm test/diff/$file.3.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.23.res \
-      --random-seed $seed \
-      -g 1 -l 2 -t 2
-if [ $? -gt 0 ]; then
-    print_exit 23
-fi
-
-diff test/diff/$file.23.res $srcdir/output_files/$file.g1.res
-if [ $? -gt 0 ]; then
-    print_exit 24
-fi
-
-rm test/diff/$file.23.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.43.res \
-      --random-seed $seed \
-      -g 1 -l 44 -t 1
-if [ $? -gt 0 ]; then
-    print_exit 43
-fi
-
-diff test/diff/$file.43.res $srcdir/output_files/$file.g1.res
-if [ $? -gt 0 ]; then
-    print_exit 44
-fi
-
-rm test/diff/$file.43.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.63.res \
-      --random-seed $seed \
-      -g 1 -l 44 -t 2
-if [ $? -gt 0 ]; then
-    print_exit 63
-fi
-
-diff test/diff/$file.63.res $srcdir/output_files/$file.g1.res
-if [ $? -gt 0 ]; then
-    print_exit 64
-fi
-
-rm test/diff/$file.63.res
+# leading monomials of the Groebner basis (-g 1), with -l 2/44 and -t 1/2
+# exit codes: N to N+7
+check_gb_lm() {
+    local n=$1
+    run_diff $n $seed $file.g1.res -g 1 -l 2 -t 1
+    run_diff $((n + 2)) $seed $file.g1.res -g 1 -l 2 -t 2
+    run_diff $((n + 4)) $seed $file.g1.res -g 1 -l 44 -t 1
+    run_diff $((n + 6)) $seed $file.g1.res -g 1 -l 44 -t 2
+}

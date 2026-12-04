@@ -12,53 +12,34 @@ source $srcdir/test/diff/diff_source-gb-red.sh
 
 source $srcdir/test/diff/diff_source-gb-elim-red.sh
 
+check_param_fullnf 1
+check_param_fullnf_qq 9
+check_gb_red 17
+check_gb_elim_red 25
+
 # -g 2 with several threads applying the tracer to each prime
-# (--local-threads), calls 5 to 7 with several threads (exit codes + 20)
+# (--local-threads)
 
 # 2 primes in parallel, 2 threads each
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.29.res \
-      --random-seed $seed \
-      -g 2 -t 4 --local-threads 2
-if [ $? -gt 0 ]; then
-    print_exit 29
-fi
-
-diff test/diff/$file.29.res $srcdir/output_files/$file.g2.res
-if [ $? -gt 0 ]; then
-    print_exit 30
-fi
-
-rm test/diff/$file.29.res
+run_diff 41 $seed $file.g2.res -g 2 -t 4 --local-threads 2
 
 # 1 prime at a time, 4 threads
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.31.res \
-      --random-seed $seed \
-      -g 2 -t 4 --local-threads 4
-if [ $? -gt 0 ]; then
-    print_exit 31
-fi
-
-diff test/diff/$file.31.res $srcdir/output_files/$file.g2.res
-if [ $? -gt 0 ]; then
-    print_exit 32
-fi
-
-rm test/diff/$file.31.res
+run_diff 43 $seed $file.g2.res -g 2 -t 4 --local-threads 4
 
 # 3 does not divide 4: warning, one thread per prime
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.33.res \
+$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.45.res \
       --random-seed $seed \
-      -g 2 -t 4 --local-threads 3 2> test/diff/$file.33.err
+      -g 2 -t 4 --local-threads 3 2> test/diff/$file.45.err
 if [ $? -gt 0 ]; then
-    print_exit 33
+    print_exit 45
 fi
 
-grep -q "do not divide" test/diff/$file.33.err \
-    && diff test/diff/$file.33.res $srcdir/output_files/$file.g2.res
+grep -q "do not divide" test/diff/$file.45.err \
+    && diff test/diff/$file.45.res $srcdir/output_files/$file.g2.res
 if [ $? -gt 0 ]; then
-    print_exit 34
+    print_exit 46
 fi
 
-rm test/diff/$file.33.res test/diff/$file.33.err
+rm test/diff/$file.45.res test/diff/$file.45.err
 
 normal_exit

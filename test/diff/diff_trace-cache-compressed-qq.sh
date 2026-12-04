@@ -8,40 +8,32 @@
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-for file in kat7-qq cyclic5-qq henrion5-qq bug-2nd-prime-bad; do
-    NEOGB_TC_RAW_MAX=0 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
-          -o test/diff/$file.tcc.res \
-          --random-seed $seed \
-          -g 2 -t 1
-    if [ $? -gt 0 ]; then
-        rm -f test/diff/$file.tcc.res
-        print_exit 1
-    fi
-    diff test/diff/$file.tcc.res $srcdir/output_files/$file.g2.res
-    if [ $? -gt 0 ]; then
-        rm -f test/diff/$file.tcc.res
-        print_exit 2
-    fi
-    rm test/diff/$file.tcc.res
-done
+file=kat7-qq
+NEOGB_TC_RAW_MAX=0 run_diff 1 $seed $file.g2.res -g 2 -t 1
+file=cyclic5-qq
+NEOGB_TC_RAW_MAX=0 run_diff 3 $seed $file.g2.res -g 2 -t 1
+file=henrion5-qq
+NEOGB_TC_RAW_MAX=0 run_diff 5 $seed $file.g2.res -g 2 -t 1
+file=bug-2nd-prime-bad
+NEOGB_TC_RAW_MAX=0 run_diff 7 $seed $file.g2.res -g 2 -t 1
 
 file=kat8-qq-truncate
 $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.tc.res \
       --random-seed $seed -g 2 -t 1
 if [ $? -gt 0 ]; then
     rm -f test/diff/$file.tc.res
-    print_exit 3
+    print_exit 9
 fi
 NEOGB_TC_RAW_MAX=0 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
       -o test/diff/$file.tcc.res --random-seed $seed -g 2 -t 1
 if [ $? -gt 0 ]; then
     rm -f test/diff/$file.tc.res test/diff/$file.tcc.res
-    print_exit 4
+    print_exit 10
 fi
 diff test/diff/$file.tcc.res test/diff/$file.tc.res
 if [ $? -gt 0 ]; then
     rm -f test/diff/$file.tc.res test/diff/$file.tcc.res
-    print_exit 5
+    print_exit 11
 fi
 rm test/diff/$file.tc.res test/diff/$file.tcc.res
 

@@ -8,27 +8,25 @@
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-for gbl in 1 2; do
-for sig in -1 2; do
-    for file in kat7-qq cyclic5-qq henrion5-qq bug-2nd-prime-bad; do
-        NEOGB_MULTI_FORCE=1 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
-              -o test/diff/$file.mp.res \
-              --random-seed $seed \
-              --signature-f4 $sig \
-              --gb-lifting $gbl \
-              -g 2 -t 1
-        if [ $? -gt 0 ]; then
-            rm -f test/diff/$file.mp.res
-            print_exit 1
-        fi
-        diff test/diff/$file.mp.res $srcdir/output_files/$file.g2.res
-        if [ $? -gt 0 ]; then
-            rm -f test/diff/$file.mp.res
-            print_exit 2
-        fi
-        rm test/diff/$file.mp.res
-    done
-done
-done
+file=kat7-qq
+NEOGB_MULTI_FORCE=1 run_diff 1 $seed $file.g2.res --signature-f4 -1 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 3 $seed $file.g2.res --signature-f4 2 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 5 $seed $file.g2.res --signature-f4 -1 --gb-lifting 2 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 7 $seed $file.g2.res --signature-f4 2 --gb-lifting 2 -g 2 -t 1
+file=cyclic5-qq
+NEOGB_MULTI_FORCE=1 run_diff 9 $seed $file.g2.res --signature-f4 -1 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 11 $seed $file.g2.res --signature-f4 2 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 13 $seed $file.g2.res --signature-f4 -1 --gb-lifting 2 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 15 $seed $file.g2.res --signature-f4 2 --gb-lifting 2 -g 2 -t 1
+file=henrion5-qq
+NEOGB_MULTI_FORCE=1 run_diff 17 $seed $file.g2.res --signature-f4 -1 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 19 $seed $file.g2.res --signature-f4 2 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 21 $seed $file.g2.res --signature-f4 -1 --gb-lifting 2 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 23 $seed $file.g2.res --signature-f4 2 --gb-lifting 2 -g 2 -t 1
+file=bug-2nd-prime-bad
+NEOGB_MULTI_FORCE=1 run_diff 25 $seed $file.g2.res --signature-f4 -1 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 27 $seed $file.g2.res --signature-f4 2 --gb-lifting 1 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 29 $seed $file.g2.res --signature-f4 -1 --gb-lifting 2 -g 2 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 31 $seed $file.g2.res --signature-f4 2 --gb-lifting 2 -g 2 -t 1
 
 normal_exit

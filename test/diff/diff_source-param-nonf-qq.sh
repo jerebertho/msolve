@@ -1,55 +1,9 @@
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.81.res \
-      --random-seed $seed \
-      -P 2 -d 0 -L 1 -l 2 -t 1
-if [ $? -gt 0 ]; then
-    print_exit 81
-fi
-
-diff test/diff/$file.81.res $srcdir/output_files/$file.P2.d0.res
-if [ $? -gt 0 ]; then
-    print_exit 82
-fi
-
-rm test/diff/$file.81.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.101.res \
-      --random-seed $seed \
-      -P 2 -d 0 -L 1 -l 2 -t 2
-if [ $? -gt 0 ]; then
-    print_exit 101
-fi
-
-diff test/diff/$file.101.res $srcdir/output_files/$file.P2.d0.res
-if [ $? -gt 0 ]; then
-    print_exit 102
-fi
-
-rm test/diff/$file.101.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.121.res \
-      --random-seed $seed \
-      -P 2 -d 0 -L 1 -l 44 -t 1
-if [ $? -gt 0 ]; then
-    print_exit 121
-fi
-
-diff test/diff/$file.121.res $srcdir/output_files/$file.P2.d0.res
-if [ $? -gt 0 ]; then
-    print_exit 122
-fi
-
-rm test/diff/$file.121.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.141.res \
-      --random-seed $seed \
-      -P 2 -d 0 -L 1 -l 44 -t 2
-if [ $? -gt 0 ]; then
-    print_exit 141
-fi
-
-diff test/diff/$file.141.res $srcdir/output_files/$file.P2.d0.res
-if [ $? -gt 0 ]; then
-    print_exit 142
-fi
-
-rm test/diff/$file.141.res
+# rational parametrization (-P 2 -d 0), -L 1, with -l 2/44 and -t 1/2
+# exit codes: N to N+7
+check_param_nonf_qq() {
+    local n=$1
+    run_diff $n $seed $file.P2.d0.res -P 2 -d 0 -L 1 -l 2 -t 1
+    run_diff $((n + 2)) $seed $file.P2.d0.res -P 2 -d 0 -L 1 -l 2 -t 2
+    run_diff $((n + 4)) $seed $file.P2.d0.res -P 2 -d 0 -L 1 -l 44 -t 1
+    run_diff $((n + 6)) $seed $file.P2.d0.res -P 2 -d 0 -L 1 -l 44 -t 2
+}
