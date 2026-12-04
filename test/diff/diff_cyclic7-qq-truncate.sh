@@ -11,27 +11,9 @@ file=cyclic7-qq-truncate
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-run_prime_bits() {
-    local ex=$1
-    shift
-    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.pb$ex.res \
-          --random-seed $seed \
-          -g 2 -N 100 "$@"
-    if [ $? -gt 0 ]; then
-        print_exit $ex
-    fi
-
-    diff test/diff/$file.pb$ex.res $srcdir/output_files/$file.res
-    if [ $? -gt 0 ]; then
-        print_exit $((ex + 1))
-    fi
-
-    rm test/diff/$file.pb$ex.res
-}
-
-run_prime_bits 1 --gb-prime-bits 31 -t 1
-run_prime_bits 3 --gb-prime-bits 31 -t 2
-run_prime_bits 5 --gb-prime-bits 52 -t 1
-run_prime_bits 7 --gb-prime-bits 52 -t 2
+run_diff 1 $seed $file.res -g 2 -N 100 --gb-prime-bits 31 -t 1
+run_diff 3 $seed $file.res -g 2 -N 100 --gb-prime-bits 31 -t 2
+run_diff 5 $seed $file.res -g 2 -N 100 --gb-prime-bits 52 -t 1
+run_diff 7 $seed $file.res -g 2 -N 100 --gb-prime-bits 52 -t 2
 
 normal_exit

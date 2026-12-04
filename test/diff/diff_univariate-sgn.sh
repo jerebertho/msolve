@@ -14,4 +14,8 @@ source $srcdir/test/diff/diff_source-gb-lex-red-qq.sh
 
 source $srcdir/test/diff/diff_source-real.sh
 
+check_gb_lex_red 1
+check_gb_lex_red_qq 9
+check_real 17
+
 normal_exit

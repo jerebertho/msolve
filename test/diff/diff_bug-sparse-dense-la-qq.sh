@@ -9,26 +9,9 @@ file=cyclic5-qq
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-run_la1() {
-    local ex=$1 ref=$2
-    shift 2
-    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.la1-$ex.res \
-          --random-seed $seed -l 1 "$@"
-    if [ $? -gt 0 ]; then
-        print_exit $ex
-    fi
-
-    diff test/diff/$file.la1-$ex.res $srcdir/output_files/$ref
-    if [ $? -gt 0 ]; then
-        print_exit $((ex + 1))
-    fi
-
-    rm test/diff/$file.la1-$ex.res
-}
-
-run_la1 1 $file.g2.res -g 2 -t 1
-run_la1 3 $file.g2.res -g 2 -t 2
-run_la1 5 $file.P2.d4.res -P 2 -d 4 -L 0 -t 1
-run_la1 7 $file.P2.d4.res -P 2 -d 4 -L 0 -t 2
+run_diff 1 $seed $file.g2.res -l 1 -g 2 -t 1
+run_diff 3 $seed $file.g2.res -l 1 -g 2 -t 2
+run_diff 5 $seed $file.P2.d4.res -l 1 -P 2 -d 4 -L 0 -t 1
+run_diff 7 $seed $file.P2.d4.res -l 1 -P 2 -d 4 -L 0 -t 2
 
 normal_exit

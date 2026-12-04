@@ -10,23 +10,9 @@ file=f4sat-constant-input
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-code=1
-for t in 1 2; do
-    for la in 2 44; do
-        $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.res \
-              -S -g 2 -t $t -l $la
-        if [ $? -gt 0 ]; then
-            rm -f test/diff/$file.res
-            print_exit $code
-        fi
-        diff test/diff/$file.res $srcdir/output_files/$file.res
-        if [ $? -gt 0 ]; then
-            rm -f test/diff/$file.res
-            print_exit $((code + 1))
-        fi
-        rm test/diff/$file.res
-        code=$((code + 2))
-    done
-done
+run_diff 1 $seed $file.res -S -g 2 -t 1 -l 2
+run_diff 3 $seed $file.res -S -g 2 -t 1 -l 44
+run_diff 5 $seed $file.res -S -g 2 -t 2 -l 2
+run_diff 7 $seed $file.res -S -g 2 -t 2 -l 44
 
 normal_exit

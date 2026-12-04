@@ -8,20 +8,7 @@ file=boolean-random12
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-for t in 1 2; do
-    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.zeros.$t.res \
-          --random-seed $seed \
-          --boolean-zeros -g 2 -t $t
-    if [ $? -gt 0 ]; then
-        print_exit $((2*t-1))
-    fi
-
-    diff test/diff/$file.zeros.$t.res $srcdir/output_files/$file.g2.res
-    if [ $? -gt 0 ]; then
-        print_exit $((2*t))
-    fi
-
-    rm test/diff/$file.zeros.$t.res
-done
+run_diff 1 $seed $file.g2.res --boolean-zeros -g 2 -t 1
+run_diff 3 $seed $file.g2.res --boolean-zeros -g 2 -t 2
 
 normal_exit

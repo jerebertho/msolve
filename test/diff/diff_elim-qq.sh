@@ -6,33 +6,10 @@ source ${srcdir:-.}/test/diff/diff_source.sh
 
 source $srcdir/test/diff/diff_source-gb-elim-red.sh
 
+check_gb_elim_red 1
+
 # tiny initial hash table (-s 1): it must be enlarged while learning the trace
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.1.res \
-      --random-seed $seed \
-      -e 1 -g 2 -s 1 -t 1
-if [ $? -gt 0 ]; then
-    print_exit 1
-fi
-
-diff test/diff/$file.1.res $srcdir/output_files/$file.g2.e1.res
-if [ $? -gt 0 ]; then
-    print_exit 2
-fi
-
-rm test/diff/$file.1.res
-
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.21.res \
-      --random-seed $seed \
-      -e 1 -g 2 -s 1 -t 2
-if [ $? -gt 0 ]; then
-    print_exit 21
-fi
-
-diff test/diff/$file.21.res $srcdir/output_files/$file.g2.e1.res
-if [ $? -gt 0 ]; then
-    print_exit 22
-fi
-
-rm test/diff/$file.21.res
+run_diff 17 $seed $file.g2.e1.res -e 1 -g 2 -s 1 -t 1
+run_diff 19 $seed $file.g2.e1.res -e 1 -g 2 -s 1 -t 2
 
 normal_exit

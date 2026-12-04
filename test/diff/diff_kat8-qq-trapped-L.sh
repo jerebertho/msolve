@@ -12,17 +12,6 @@ source ${srcdir:-.}/test/diff/diff_source.sh
 # up, and the lifting terminates (it did not before). The seed is fixed
 # since the trap depends on the primes; the output does not depend on
 # them.
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.res \
-      -P 2 -L 1 --random-seed 7 -t 2
-if [ $? -gt 0 ]; then
-    print_exit 1
-fi
-
-diff test/diff/$file.res $srcdir/output_files/$file.res
-if [ $? -gt 0 ]; then
-    print_exit 2
-fi
-
-rm test/diff/$file.res
+run_diff 1 7 $file.res -P 2 -L 1 -t 2
 
 normal_exit

@@ -71,18 +71,62 @@ print_exit() {
     exit "$excode"
 }
 
-# each diff_example.sh is built by running msolve on $file.ms
-# with options -L 0 -l 2 -t 1
-# if the execution fails, print_exit 1
-# then compare the output with the expected one, if different, print_exit 2
-# repeat for other execution parameters with exit 3 and 4 and so on, until at most 19 and 20
+# Each diff_<name>.sh runs msolve on $file.ms with several options and
+# compares the outputs with output_files/. The i-th check exits with the
+# odd code N if msolve fails and with N+1 if the output differs; the codes
+# of a script are consecutive: 1, 2, then 3, 4, ...
+# The helpers diff_source-<kind>.sh define check_<kind> N, which runs
+# several checks with the codes N to N+2k+1 given in its comment; the
+# next check of the script starts at N+2k+2.
 
-# repeat all these tests changing -L 0 into -L 1, -l 2 into -l 44 and -t 1 into -t 2
-# increase all exit codes by
-# 20 for -t 2
-# 40 for -l 44
-# thus 60 for -l 44 and -t 2
-# 80 for -L 1
-# thus 100 for -L 1 and -t 2
-# thus 120 for -L 1 and -l 44
-# thus 140 for -L 1, -l 44 and -t 2
+# usage: run_diff N seed ref [options...]
+# run msolve on $file.ms with --random-seed seed
+# and the options, exit with N if it fails, then with N+1 if the output
+# differs from output_files/ref
+run_diff() {
+    run_and_diff 0 "$@"
+}
+
+# usage: run_diff_fail N seed ref [options...]
+# same as run_diff for a computation that must fail: exit with N if
+# msolve succeeds
+run_diff_fail() {
+    run_and_diff 1 "$@"
+}
+
+# print the message $1 and the command $2... on stderr
+print_cmd() {
+    printf '\n%s, command:\n ' "$1" >&2
+    shift
+    # variables of the environment read by neogb (NEOGB_MULTI_FORCE, ...)
+    local v
+    for v in $(env | sed -n 's/^\(NEOGB_[A-Za-z0-9_]*\)=.*/\1/p'); do
+        printf ' %s=%q' "$v" "${!v}" >&2
+    done
+    printf ' %q' "$@" >&2
+    printf '\n' >&2
+}
+
+run_and_diff() {
+    local fail=$1 code=$2 sd=$3 ref=$4
+    shift 4
+    local out=test/diff/$(basename "$0" .sh).$code.res
+    local cmd=("$(pwd)/msolve" -f "$srcdir/input_files/$file.ms" -o "$out"
+               --random-seed "$sd" "$@")
+
+    "${cmd[@]}"
+    local status=$?
+    if { [ $fail -eq 0 ] && [ $status -ne 0 ]; } ||
+           { [ $fail -eq 1 ] && [ $status -eq 0 ]; }; then
+        print_cmd "msolve exited with status $status" "${cmd[@]}"
+        print_exit $code
+    fi
+
+    diff $out $srcdir/output_files/$ref
+    if [ $? -gt 0 ]; then
+        print_cmd "output differs from output_files/$ref" "${cmd[@]}"
+        print_exit $((code + 1))
+    fi
+
+    rm $out
+}

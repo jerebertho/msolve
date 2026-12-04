@@ -1,34 +1,16 @@
-# each diff_elim-drl-*.sh runs msolve on $file.ms with an elimination
-# order, the input has more equations than variables, thus by default
-# a DRL Groebner basis is computed first (option --elim-drl 2) unless
-# only one variable is eliminated
-# if the execution fails, print_exit with an odd code
-# then compare the output with the expected one, if different, print_exit
-# with the following even code
-run_elim_drl() {
-    local code=$1
-    local elim=$2
-    shift 2
-    $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.$code.res \
-        --random-seed $seed \
-        -e $elim -g 2 "$@"
-    if [ $? -gt 0 ]; then
-        print_exit $code
-    fi
-
-    diff test/diff/$file.$code.res $srcdir/output_files/$file.g2.e$elim.res
-    if [ $? -gt 0 ]; then
-        print_exit $((code+1))
-    fi
-
-    rm test/diff/$file.$code.res
+# reduced Groebner basis with an elimination order (-e 4, 5, 1 -g 2): the
+# input has more equations than variables, thus by default a DRL Groebner
+# basis is computed first (option --elim-drl 2) unless only one variable
+# is eliminated
+# exit codes: N to N+15
+check_gb_elim_drl() {
+    local n=$1
+    run_diff $n $seed $file.g2.e4.res -e 4 -g 2 -t 1
+    run_diff $((n + 2)) $seed $file.g2.e4.res -e 4 -g 2 -t 2
+    run_diff $((n + 4)) $seed $file.g2.e4.res -e 4 -g 2 --elim-drl 1 -t 1
+    run_diff $((n + 6)) $seed $file.g2.e5.res -e 5 -g 2 -t 1
+    run_diff $((n + 8)) $seed $file.g2.e5.res -e 5 -g 2 -t 2
+    run_diff $((n + 10)) $seed $file.g2.e5.res -e 5 -g 2 --elim-drl 1 -l 44 -t 2
+    run_diff $((n + 12)) $seed $file.g2.e1.res -e 1 -g 2 -t 1
+    run_diff $((n + 14)) $seed $file.g2.e1.res -e 1 -g 2 --elim-drl 1 -t 2
 }
-
-run_elim_drl 1 4 -t 1
-run_elim_drl 3 4 -t 2
-run_elim_drl 5 4 --elim-drl 1 -t 1
-run_elim_drl 7 5 -t 1
-run_elim_drl 9 5 -t 2
-run_elim_drl 11 5 --elim-drl 1 -l 44 -t 2
-run_elim_drl 13 1 -t 1
-run_elim_drl 15 1 --elim-drl 1 -t 2
