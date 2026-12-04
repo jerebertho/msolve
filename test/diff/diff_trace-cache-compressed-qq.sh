@@ -9,13 +9,13 @@
 source ${srcdir:-.}/test/diff/diff_source.sh
 
 file=kat7-qq
-NEOGB_TC_RAW_MAX=0 run_diff 1 $seed $file.g2.res -g 2 -t 1
+NEOGB_TC_RAW_MAX=0 run_diff 1 $seed -g 2 -t 1
 file=cyclic5-qq
-NEOGB_TC_RAW_MAX=0 run_diff 3 $seed $file.g2.res -g 2 -t 1
+NEOGB_TC_RAW_MAX=0 run_diff 3 $seed -g 2 -t 1
 file=henrion5-qq
-NEOGB_TC_RAW_MAX=0 run_diff 5 $seed $file.g2.res -g 2 -t 1
+NEOGB_TC_RAW_MAX=0 run_diff 5 $seed -g 2 -t 1
 file=bug-2nd-prime-bad
-NEOGB_TC_RAW_MAX=0 run_diff 7 $seed $file.g2.res -g 2 -t 1
+NEOGB_TC_RAW_MAX=0 run_diff 7 $seed -g 2 -t 1
 
 file=kat8-qq-truncate
 $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.tc.res \

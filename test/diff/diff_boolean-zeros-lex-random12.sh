@@ -8,7 +8,7 @@ file=boolean-random12
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-run_diff 1 $seed $file.lex.g2.res --boolean-zeros --lex -g 2 -t 1
-run_diff 3 $seed $file.lex.g2.res --boolean-zeros --lex -g 2 -t 2
+run_diff 1 $seed -g 2 --lex --boolean-zeros -t 1
+run_diff 3 $seed -g 2 --lex --boolean-zeros -t 2
 
 normal_exit

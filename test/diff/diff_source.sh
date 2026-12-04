@@ -79,15 +79,49 @@ print_exit() {
 # several checks with the codes N to N+2k+1 given in its comment; the
 # next check of the script starts at N+2k+2.
 
-# usage: run_diff N seed ref [options...]
-# run msolve on $file.ms with --random-seed seed
-# and the options, exit with N if it fails, then with N+1 if the output
-# differs from output_files/ref
+# The expected output of a call is output_files/$file.<tags>.res: the
+# options changing the result give the tags in the order of the call
+# (-P 2 -d 0 gives P2.d0), the other options only change the method.
+# The usual options come first, then -c, --separating-element, -S,
+# --boolean and --lex, then the options of the method.
+
+# usage: ref_name [options...]
+# print the name of the expected output for the options
+ref_name() {
+    local name=$file tag
+    while [ $# -gt 0 ]; do
+        case $1 in
+            # result, with a value
+            -P|-d|-p|-g|-e|-x|-N|-n) tag=${1#-}$2; shift ;;
+            # result, omitted for the default value
+            -c) tag=c$2; [ "$2" = 2 ] && tag=; shift ;;
+            --separating-element) tag=sep$2; [ "$2" = 1 ] && tag=; shift ;;
+            # result, without value
+            -S) tag=S ;;
+            --boolean) tag=boolean ;;
+            --lex) tag=lex ;;
+            # method, with a value
+            -t|-l|-L|-s|--elim-drl|--local-threads|--dense-route|--split|\
+                --gb-prime-bits|--signature-f4|--gb-lifting) tag=; shift ;;
+            # method, without value
+            --boolean-zeros) tag= ;;
+            *) echo "ref_name: unknown option $1" >&2; return 1 ;;
+        esac
+        shift
+        [ -n "$tag" ] && name=$name.$tag
+    done
+    echo "$name.res"
+}
+
+# usage: run_diff N seed [options...]
+# run msolve on $file.ms with --random-seed seed and the options, exit
+# with N if it fails, then with N+1 if the output differs from the
+# expected one (see ref_name)
 run_diff() {
     run_and_diff 0 "$@"
 }
 
-# usage: run_diff_fail N seed ref [options...]
+# usage: run_diff_fail N seed [options...]
 # same as run_diff for a computation that must fail: exit with N if
 # msolve succeeds
 run_diff_fail() {
@@ -108,8 +142,11 @@ print_cmd() {
 }
 
 run_and_diff() {
-    local fail=$1 code=$2 sd=$3 ref=$4
-    shift 4
+    local fail=$1 code=$2 sd=$3 ref
+    shift 3
+    if ! ref=$(ref_name "$@"); then
+        print_exit $code
+    fi
     local out=test/diff/$(basename "$0" .sh).$code.res
     local cmd=("$(pwd)/msolve" -f "$srcdir/input_files/$file.ms" -o "$out"
                --random-seed "$sd" "$@")

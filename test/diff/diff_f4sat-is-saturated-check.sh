@@ -12,6 +12,6 @@ file=f4sat-is-saturated-check
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-run_diff 1 $seed $file.res -S -n 2
+run_diff 1 $seed -n 2 -S
 
 normal_exit

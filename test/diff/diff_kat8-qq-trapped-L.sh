@@ -12,6 +12,6 @@ source ${srcdir:-.}/test/diff/diff_source.sh
 # up, and the lifting terminates (it did not before). The seed is fixed
 # since the trap depends on the primes; the output does not depend on
 # them.
-run_diff 1 7 $file.res -P 2 -L 1 -t 2
+run_diff 1 7 -P 2 -L 1 -t 2
 
 normal_exit
