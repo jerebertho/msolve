@@ -27,16 +27,27 @@ run_diff 41 $seed -g 2 -t 4 --local-threads 2
 run_diff 43 $seed -g 2 -t 4 --local-threads 4
 
 # 3 does not divide 4: warning, one thread per prime
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.45.res \
-      --random-seed $seed \
-      -g 2 -t 4 --local-threads 3 2> test/diff/$file.45.err
-if [ $? -gt 0 ]; then
+cmd=("$(pwd)/msolve" -f "$srcdir/input_files/$file.ms"
+     -o "test/diff/$file.45.res" --random-seed "$seed"
+     -g 2 -t 4 --local-threads 3)
+"${cmd[@]}" 2> test/diff/$file.45.err
+status=$?
+if [ $status -gt 0 ]; then
+    print_cmd "msolve exited with status $status" "${cmd[@]}"
+    cat test/diff/$file.45.err
     print_exit 45
 fi
 
-grep -q "do not divide" test/diff/$file.45.err \
-    && diff test/diff/$file.45.res $srcdir/output_files/$file.g2.res
+if ! grep -q "do not divide" test/diff/$file.45.err; then
+    print_cmd "no warning \"do not divide\"" "${cmd[@]}"
+    cat test/diff/$file.45.err
+    print_exit 46
+fi
+differences=$(diff test/diff/$file.45.res \
+                   $srcdir/output_files/$file.g2.res 2>&1)
 if [ $? -gt 0 ]; then
+    print_cmd "output differs from output_files/$file.g2.res" "${cmd[@]}"
+    printf '%s\n' "$differences"
     print_exit 46
 fi
 

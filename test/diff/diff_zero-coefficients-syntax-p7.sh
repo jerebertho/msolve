@@ -13,9 +13,13 @@ source ${srcdir:-.}/test/diff/diff_source.sh
 code=1
 for term in "7*w" "21*y^-2" "14*x*x" "7*2*y"; do
     printf "x,y\n7\nx^2+%s,\ny^2-1\n" "$term" > test/diff/$file.ms
-    $(pwd)/msolve -f test/diff/$file.ms -o test/diff/$file.res \
-          -g 2 -t 1 > /dev/null 2>&1
+    cmd=("$(pwd)/msolve" -f "test/diff/$file.ms" -o "test/diff/$file.res"
+         -g 2 -t 1)
+    "${cmd[@]}" > /dev/null 2>&1
     if [ $? -eq 0 ]; then
+        print_cmd "msolve exited with status 0" "${cmd[@]}"
+        printf 'input file:\n'
+        cat test/diff/$file.ms
         rm -f test/diff/$file.ms test/diff/$file.res
         print_exit $code
     fi

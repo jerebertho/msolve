@@ -15,15 +15,22 @@ sed 5d $srcdir/output_files/$file.res > test/diff/$file.prob-la.ref
 
 for i in $(seq 0 39); do
     for t in 1 2; do
-        $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.prob-la.res \
-            --random-seed $((seed + i)) -P 1 -l 42 -t $t
-        if [ $? -gt 0 ]; then
+        cmd=("$(pwd)/msolve" -f "$srcdir/input_files/$file.ms"
+             -o "test/diff/$file.prob-la.res"
+             --random-seed $((seed + i)) -P 1 -l 42 -t $t)
+        "${cmd[@]}"
+        status=$?
+        if [ $status -gt 0 ]; then
+            print_cmd "msolve exited with status $status" "${cmd[@]}"
             print_exit 1
         fi
 
-        sed 5d test/diff/$file.prob-la.res | \
-            diff - test/diff/$file.prob-la.ref
+        differences=$(sed 5d test/diff/$file.prob-la.res | \
+                          diff - test/diff/$file.prob-la.ref 2>&1)
         if [ $? -gt 0 ]; then
+            print_cmd "output differs from output_files/$file.res" \
+                      "${cmd[@]}"
+            printf '%s\n' "$differences"
             print_exit 2
         fi
 
