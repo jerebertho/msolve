@@ -19,26 +19,34 @@ file=cyclic5-qq
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.wide.res \
-      --random-seed $seed \
-      --signature-f4 2 --gb-lifting 1 \
-      -g 2 -v 2 -t 1 > test/diff/$file.wide.log 2>&1
-if [ $? -gt 0 ]; then
+cmd=("$(pwd)/msolve" -f "$srcdir/input_files/$file.ms"
+     -o "test/diff/$file.wide.res" --random-seed "$seed"
+     --signature-f4 2 --gb-lifting 1 -g 2 -v 2 -t 1)
+"${cmd[@]}" > test/diff/$file.wide.log 2>&1
+status=$?
+if [ $status -gt 0 ]; then
+    print_cmd "msolve exited with status $status" "${cmd[@]}"
+    printf 'end of the log:\n'
+    tail -n 20 test/diff/$file.wide.log
     rm -f test/diff/$file.wide.res test/diff/$file.wide.log
     print_exit 1
 fi
 
-diff test/diff/$file.wide.res $srcdir/output_files/$file.g2.res
+differences=$(diff test/diff/$file.wide.res \
+                   $srcdir/output_files/$file.g2.res 2>&1)
 if [ $? -gt 0 ]; then
+    print_cmd "output differs from output_files/$file.g2.res" "${cmd[@]}"
+    printf '%s\n' "$differences"
     rm -f test/diff/$file.wide.res test/diff/$file.wide.log
     print_exit 2
 fi
 rm test/diff/$file.wide.res
 
-grep -q -- "-bit primes: .* at 61 bits" test/diff/$file.wide.log
-if [ $? -gt 0 ]; then
+if ! grep -q -- "-bit primes: .* at 61 bits" test/diff/$file.wide.log; then
+    print_cmd "log without \"-bit primes: ... at 61 bits\"" "${cmd[@]}"
+    grep -- "-bit primes" test/diff/$file.wide.log
     rm -f test/diff/$file.wide.log
-    print_exit 3
+    print_exit 2
 fi
 rm test/diff/$file.wide.log
 

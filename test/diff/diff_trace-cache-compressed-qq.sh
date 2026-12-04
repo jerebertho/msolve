@@ -18,22 +18,33 @@ file=bug-2nd-prime-bad
 NEOGB_TC_RAW_MAX=0 run_diff 7 $seed -g 2 -t 1
 
 file=kat8-qq-truncate
-$(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.tc.res \
-      --random-seed $seed -g 2 -t 1
-if [ $? -gt 0 ]; then
+cmd_tc=("$(pwd)/msolve" -f "$srcdir/input_files/$file.ms"
+        -o "test/diff/$file.tc.res" --random-seed "$seed" -g 2 -t 1)
+cmd_tcc=("$(pwd)/msolve" -f "$srcdir/input_files/$file.ms"
+         -o "test/diff/$file.tcc.res" --random-seed "$seed" -g 2 -t 1)
+"${cmd_tc[@]}"
+status=$?
+if [ $status -gt 0 ]; then
+    print_cmd "msolve exited with status $status" "${cmd_tc[@]}"
     rm -f test/diff/$file.tc.res
     print_exit 9
 fi
-NEOGB_TC_RAW_MAX=0 $(pwd)/msolve -f $srcdir/input_files/$file.ms \
-      -o test/diff/$file.tcc.res --random-seed $seed -g 2 -t 1
+NEOGB_TC_RAW_MAX=0 "${cmd_tcc[@]}"
+status=$?
+if [ $status -gt 0 ]; then
+    NEOGB_TC_RAW_MAX=0 print_cmd "msolve exited with status $status" \
+                    "${cmd_tcc[@]}"
+    rm -f test/diff/$file.tc.res test/diff/$file.tcc.res
+    print_exit 9
+fi
+differences=$(diff test/diff/$file.tcc.res test/diff/$file.tc.res 2>&1)
 if [ $? -gt 0 ]; then
+    NEOGB_TC_RAW_MAX=0 print_cmd "outputs differ with compressed matrices" \
+                    "${cmd_tcc[@]}"
+    print_cmd "uncompressed matrices" "${cmd_tc[@]}"
+    printf '%s\n' "$differences"
     rm -f test/diff/$file.tc.res test/diff/$file.tcc.res
     print_exit 10
-fi
-diff test/diff/$file.tcc.res test/diff/$file.tc.res
-if [ $? -gt 0 ]; then
-    rm -f test/diff/$file.tc.res test/diff/$file.tcc.res
-    print_exit 11
 fi
 rm test/diff/$file.tc.res test/diff/$file.tcc.res
 

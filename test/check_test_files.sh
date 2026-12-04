@@ -7,7 +7,8 @@
 #   ref_name of diff_source.sh,
 # - the exit codes of a script are consecutive from 1: a call
 #   check_<kind> N uses the codes N to N+2k+1 given in its comment, a
-#   call run_diff N uses N and N+1.
+#   call run_diff N uses N and N+1; a print_exit may repeat the code of
+#   the previous print_exit (two checks of one call).
 # Errors make the test fail, warnings are only printed.
 
 srcdir=${srcdir:-.}
@@ -119,7 +120,7 @@ for s in "$dir"/diff_*.sh; do
         continue
     fi
     sourced=$(echo "$events" | awk '$1 == "S" { print $2 }')
-    next=1 codes=1
+    next=1 codes=1 lastp=
     echo "$events" | grep -q '^V' && codes=0
     [ $codes -eq 1 ] || warn "$script: exit codes not checked (print_exit with a variable)"
     while read kind a b; do
@@ -148,7 +149,8 @@ for s in "$dir"/diff_*.sh; do
                else
                    err "$script: $r"
                fi ;;
-            P) first=$a last=$a ;;
+            P) [ "$a" = "$lastp" ] && continue
+               first=$a last=$a ;;
             F) f=${a//\$file/$file}
                case $f in *\$*) ;; *) check_file "$script" "$f" ;; esac
                continue ;;
@@ -160,6 +162,8 @@ for s in "$dir"/diff_*.sh; do
             [ "$last" -le 255 ] || err "$script: exit code $last > 255"
             next=$((last + 1))
         fi
+        lastp=
+        [ "$kind" = P ] && lastp=$a
     done <<< "$events"
 done
 

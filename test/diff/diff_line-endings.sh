@@ -9,30 +9,39 @@ source ${srcdir:-.}/test/diff/diff_source.sh
 prefix=$srcdir/input_files/line_endings
 
 check_line_endings() {
-    local dos=$1
-    local unix=$2
-    local excode=$3
+    local dos=$1 unix=$2 excode=$3 status
+    local opts=($4)
+    local cmd_dos=("$(pwd)/msolve" -f "$prefix/$dos.ms" -o "test/diff/$dos.res"
+                   --random-seed "$seed" "${opts[@]}")
+    local cmd_unix=("$(pwd)/msolve" -f "$prefix/$unix.ms" -o "test/diff/$unix.res"
+                    --random-seed "$seed" "${opts[@]}")
 
-    $(pwd)/msolve -f $prefix/$dos.ms -o test/diff/$dos.res \
-          --random-seed $seed $4
-    if [ $? -gt 0 ]; then
+    "${cmd_dos[@]}"
+    status=$?
+    if [ $status -gt 0 ]; then
+        print_cmd "msolve exited with status $status" "${cmd_dos[@]}"
         print_exit $excode
     fi
 
-    $(pwd)/msolve -f $prefix/$unix.ms -o test/diff/$unix.res \
-          --random-seed $seed $4
-    if [ $? -gt 0 ]; then
-        print_exit $(($excode+1))
+    "${cmd_unix[@]}"
+    status=$?
+    if [ $status -gt 0 ]; then
+        print_cmd "msolve exited with status $status" "${cmd_unix[@]}"
+        print_exit $((excode + 1))
     fi
 
     if grep -q $'\r' test/diff/$unix.res; then
-        print_exit $(($excode+2))
+        print_cmd 'output with "\r"' "${cmd_unix[@]}"
+        print_exit $((excode + 2))
     fi
 
     awk '{ printf "%s\r\n", $0 }' test/diff/$unix.res | \
         cmp -s - test/diff/$dos.res
     if [ $? -gt 0 ]; then
-        print_exit $(($excode+3))
+        print_cmd 'output not the one of the unix input with "\r\n"' \
+                  "${cmd_dos[@]}"
+        print_cmd "unix input" "${cmd_unix[@]}"
+        print_exit $((excode + 3))
     fi
 
     rm test/diff/$dos.res test/diff/$unix.res
