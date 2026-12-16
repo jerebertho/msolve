@@ -19,9 +19,9 @@ source ${srcdir:-.}/test/diff/diff_source.sh
 # without -L. The reference output is computed with -L 0. The seed is fixed
 # since the trap depends on the primes (those of rand() of the GNU C
 # library); the output does not depend on them.
-run_diff 1 7 $file.P2.res -P 2 -L 0 -t 1
-run_diff 3 7 $file.P2.res -P 2 -L 0 -t 2
-run_diff 5 7 $file.P2.res -P 2 -L 1 -t 1
-run_diff 7 7 $file.P2.res -P 2 -L 1 -t 2
+run_diff 1 7 -P 2 -L 0 -t 1
+run_diff 3 7 -P 2 -L 0 -t 2
+run_diff 5 7 -P 2 -L 1 -t 1
+run_diff 7 7 -P 2 -L 1 -t 2
 
 normal_exit

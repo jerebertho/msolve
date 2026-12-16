@@ -4,6 +4,6 @@ file=nf-8
 
 source ${srcdir:-.}/test/diff/diff_source.sh
 
-run_diff 1 $seed $file.res -n 2
+run_diff 1 $seed -n 2
 
 normal_exit

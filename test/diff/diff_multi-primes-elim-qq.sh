@@ -11,14 +11,14 @@
 source ${srcdir:-.}/test/diff/diff_source.sh
 
 file=elim-drl-qq
-NEOGB_MULTI_FORCE=1 run_diff 1 $seed $file.g2.e1.res -g 2 -e 1 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 3 $seed $file.g2.e1.res -g 2 -e 1 --elim-drl 1 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 5 $seed $file.g2.e4.res -g 2 -e 4 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 7 $seed $file.g2.e4.res -g 2 -e 4 --elim-drl 0 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 1 $seed -g 2 -e 1 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 3 $seed -g 2 -e 1 --elim-drl 1 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 5 $seed -g 2 -e 4 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 7 $seed -g 2 -e 4 --elim-drl 0 -t 1
 file=elim-full-qq
-NEOGB_MULTI_FORCE=1 run_diff 9 $seed $file.g2.e1.res -g 2 -e 1 --elim-full-basis --elim-drl 0 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 11 $seed $file.g2.e1.res -g 2 -e 1 --elim-full-basis --elim-drl 1 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 13 $seed $file.g2.e2.res -g 2 -e 2 --elim-full-basis --elim-drl 0 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 15 $seed $file.g2.e2.res -g 2 -e 2 --elim-full-basis --elim-drl 1 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 9 $seed -g 2 -e 1 --elim-full-basis --elim-drl 0 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 11 $seed -g 2 -e 1 --elim-full-basis --elim-drl 1 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 13 $seed -g 2 -e 2 --elim-full-basis --elim-drl 0 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 15 $seed -g 2 -e 2 --elim-full-basis --elim-drl 1 -t 1
 
 normal_exit

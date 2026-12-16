@@ -16,14 +16,14 @@
 source ${srcdir:-.}/test/diff/diff_source.sh
 
 file=multi-primes-support-qq
-NEOGB_MULTI_FORCE=1 run_diff 1 1 $file.res --signature-f4 0 --gb-lifting 1 -g 2 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 3 1 $file.res --signature-f4 0 --gb-lifting 1 -g 2 -t 2
-NEOGB_MULTI_FORCE=1 run_diff 5 1 $file.res --signature-f4 -1 --gb-lifting 1 -g 2 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 7 1 $file.res --signature-f4 -1 --gb-lifting 1 -g 2 -t 2
+NEOGB_MULTI_FORCE=1 run_diff 1 1 -g 2 --signature-f4 0 --gb-lifting 1 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 3 1 -g 2 --signature-f4 0 --gb-lifting 1 -t 2
+NEOGB_MULTI_FORCE=1 run_diff 5 1 -g 2 --signature-f4 -1 --gb-lifting 1 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 7 1 -g 2 --signature-f4 -1 --gb-lifting 1 -t 2
 file=multi-primes-support2-qq
-NEOGB_MULTI_FORCE=1 run_diff 9 1 $file.res --signature-f4 0 --gb-lifting 2 --gb-prime-bits 31 -g 2 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 11 1 $file.res --signature-f4 0 --gb-lifting 2 --gb-prime-bits 31 -g 2 -t 2
-NEOGB_MULTI_FORCE=1 run_diff 13 1 $file.res --signature-f4 -1 --gb-lifting 2 --gb-prime-bits 31 -g 2 -t 1
-NEOGB_MULTI_FORCE=1 run_diff 15 1 $file.res --signature-f4 -1 --gb-lifting 2 --gb-prime-bits 31 -g 2 -t 2
+NEOGB_MULTI_FORCE=1 run_diff 9 1 -g 2 --signature-f4 0 --gb-lifting 2 --gb-prime-bits 31 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 11 1 -g 2 --signature-f4 0 --gb-lifting 2 --gb-prime-bits 31 -t 2
+NEOGB_MULTI_FORCE=1 run_diff 13 1 -g 2 --signature-f4 -1 --gb-lifting 2 --gb-prime-bits 31 -t 1
+NEOGB_MULTI_FORCE=1 run_diff 15 1 -g 2 --signature-f4 -1 --gb-lifting 2 --gb-prime-bits 31 -t 2
 
 normal_exit

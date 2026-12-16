@@ -21,10 +21,10 @@ check_gb_elim_red 25
 # (--local-threads)
 
 # 2 primes in parallel, 2 threads each
-run_diff 41 $seed $file.g2.res -g 2 -t 4 --local-threads 2
+run_diff 41 $seed -g 2 -t 4 --local-threads 2
 
 # 1 prime at a time, 4 threads
-run_diff 43 $seed $file.g2.res -g 2 -t 4 --local-threads 4
+run_diff 43 $seed -g 2 -t 4 --local-threads 4
 
 # 3 does not divide 4: warning, one thread per prime
 $(pwd)/msolve -f $srcdir/input_files/$file.ms -o test/diff/$file.45.res \
